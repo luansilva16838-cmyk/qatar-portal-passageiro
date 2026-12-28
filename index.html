@@ -7,113 +7,120 @@
 <title>Qatar Airways PTFS - Portal do Passageiro</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f5f2f4;
+  background: #f5f2f5;
   color: #333;
 }
 
 header {
-  background: #5c0635;
+  background: #5c0638;
   color: white;
-  padding: 25px;
-}
-
-header h1 { margin: 0; }
-
-nav {
-  background: #410024;
-  padding: 15px;
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.banner {
-  background: linear-gradient(120deg,#5c0635,#a51c61);
-  color: white;
-  padding: 55px 15px;
   text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 10px 0 0;
 }
 
 main {
-  max-width: 850px;
+  max-width: 600px;
   margin: 25px auto;
-  padding: 0 15px;
+  padding: 15px;
 }
 
 .card {
   background: white;
-  padding: 22px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #0001;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #00000015;
 }
 
-h2 { color: #5c0635; }
+h2 {
+  color: #5c0638;
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+  color: #666;
+}
 
 label {
   display: block;
   font-weight: bold;
-  margin: 15px 0 7px;
+  margin-top: 18px;
 }
 
-select, input {
+input, select {
   width: 100%;
   padding: 13px;
+  margin-top: 7px;
   border: 1px solid #ccc;
-  border-radius: 7px;
-  background: white;
+  border-radius: 8px;
   font-size: 15px;
+  background: white;
 }
 
 button {
   width: 100%;
   padding: 15px;
-  margin-top: 20px;
-  background: #5c0635;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: #5c0638;
   color: white;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
 }
 
-.destinos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 12px;
+button:hover {
+  background: #81094e;
 }
 
-.destino {
-  background: #f9edf3;
-  padding: 15px;
-  border-radius: 8px;
+#confirmacao {
+  display: none;
+  background: #f7edf3;
+  border: 2px solid #5c0638;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+  text-align: center;
 }
 
-.resultado {
-  background: #f9edf3;
-  border-left: 5px solid #5c0635;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 7px;
+#confirmacao h2 {
+  color: #5c0638;
+}
+
+.tiktok {
+  color: #5c0638;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.voltar {
+  background: #777;
 }
 
 footer {
-  background: #410024;
+  background: #5c0638;
   color: white;
   text-align: center;
-  padding: 25px;
+  padding: 20px;
+  margin-top: 30px;
 }
 </style>
 </head>
@@ -121,170 +128,212 @@ footer {
 <body>
 
 <header>
-<h1>🇶🇦 QATAR AIRWAYS</h1>
-<p>PTFS • PORTAL DO PASSAGEIRO</p>
+  <h1>QATAR AIRWAYS</h1>
+  <p>Portal de Passageiros — PTFS</p>
+  <p>✈️ Fly Better</p>
 </header>
 
-<nav>
-<a href="#inicio">Início</a>
-<a href="#voos">Consultar voos</a>
-<a href="#destinos">Destinos</a>
-<a href="#sobre">Informações</a>
-</nav>
-
-<section class="banner" id="inicio">
-<h2>Bem-vindo a bordo!</h2>
-<p>Sua próxima viagem começa aqui.</p>
-</section>
-
 <main>
+  <div class="card">
 
-<section class="card" id="voos">
-<h2>✈️ Consultar voos</h2>
+    <h2>Solicitar passagem</h2>
 
-<label for="origem">Aeroporto de origem</label>
-<select id="origem">
-<option value="">Selecione a origem</option>
-</select>
+    <p class="description">
+      Preencha os dados para solicitar seu voo.
+    </p>
 
-<label for="destino">Aeroporto de destino</label>
-<select id="destino">
-<option value="">Selecione o destino</option>
-</select>
+    <form id="formPassagem">
 
-<label for="data">Data da viagem</label>
-<input type="date" id="data">
+      <label>Usuário do Roblox</label>
+      <input
+        type="text"
+        id="roblox"
+        placeholder="Digite seu usuário"
+        required
+      >
 
-<button onclick="pesquisarVoos()">PESQUISAR VOOS</button>
+      <label>Aeroporto de origem</label>
+      <select id="origem" required>
+        <option value="">Escolha a origem</option>
 
-<div id="resultado"></div>
-</section>
+        <optgroup label="Izolirani">
+          <option>Izolirani Airport</option>
+          <option>Al Najaf Airfield</option>
+          <option>RAF Scampton</option>
+        </optgroup>
 
-<section class="card" id="destinos">
-<h2>🌍 Nossos destinos</h2>
-<div class="destinos" id="lista"></div>
-</section>
+        <optgroup label="Sauthemptona">
+          <option>Sauthemptona Airport</option>
+        </optgroup>
 
-<section class="card" id="sobre">
-<h2>🧳 Informações ao passageiro</h2>
-<p><strong>Companhia:</strong> Qatar Airways PTFS</p>
-<p><strong>Serviço:</strong> Transporte virtual no PTFS</p>
-<p><strong>Portal:</strong> Passageiros</p>
-</section>
+        <optgroup label="Skopelos">
+          <option>Skopelos Airfield</option>
+        </optgroup>
 
+        <optgroup label="Saint Barthélemy">
+          <option>Saint Barthélemy Airport</option>
+        </optgroup>
+
+        <optgroup label="Grindavik">
+          <option>Keflavik Intl.</option>
+          <option>Pingeyri Airport</option>
+        </optgroup>
+
+        <optgroup label="Perth">
+          <option>Perth International Airport</option>
+          <option>Lukla</option>
+        </optgroup>
+
+        <optgroup label="Greater Rockford">
+          <option>Greater Rockford Airport</option>
+          <option>Mellor</option>
+          <option>Training Center</option>
+          <option>Airbase Garry</option>
+          <option>Boltic Airfield</option>
+        </optgroup>
+
+        <optgroup label="Cyprus">
+          <option>Larnaca Airport</option>
+          <option>Barra Airport</option>
+          <option>Paphos Airport</option>
+          <option>Henstridge Airfield</option>
+          <option>McConnell AFB</option>
+        </optgroup>
+
+        <optgroup label="Orenji">
+          <option>Tokyo International Airport</option>
+          <option>Saba Airport</option>
+          <option>Bird Island Airfield</option>
+        </optgroup>
+      </select>
+
+      <label>Aeroporto de destino</label>
+      <select id="destino" required>
+        <option value="">Escolha o destino</option>
+
+        <optgroup label="Izolirani">
+          <option>Izolirani Airport</option>
+          <option>Al Najaf Airfield</option>
+          <option>RAF Scampton</option>
+        </optgroup>
+
+        <optgroup label="Sauthemptona">
+          <option>Sauthemptona Airport</option>
+        </optgroup>
+
+        <optgroup label="Skopelos">
+          <option>Skopelos Airfield</option>
+        </optgroup>
+
+        <optgroup label="Saint Barthélemy">
+          <option>Saint Barthélemy Airport</option>
+        </optgroup>
+
+        <optgroup label="Grindavik">
+          <option>Keflavik Intl.</option>
+          <option>Pingeyri Airport</option>
+        </optgroup>
+
+        <optgroup label="Perth">
+          <option>Perth International Airport</option>
+          <option>Lukla</option>
+        </optgroup>
+
+        <optgroup label="Greater Rockford">
+          <option>Greater Rockford Airport</option>
+          <option>Mellor</option>
+          <option>Training Center</option>
+          <option>Airbase Garry</option>
+          <option>Boltic Airfield</option>
+        </optgroup>
+
+        <optgroup label="Cyprus">
+          <option>Larnaca Airport</option>
+          <option>Barra Airport</option>
+          <option>Paphos Airport</option>
+          <option>Henstridge Airfield</option>
+          <option>McConnell AFB</option>
+        </optgroup>
+
+        <optgroup label="Orenji">
+          <option>Tokyo International Airport</option>
+          <option>Saba Airport</option>
+          <option>Bird Island Airfield</option>
+        </optgroup>
+      </select>
+
+      <label>Data desejada para o voo</label>
+      <input type="date" id="data" required>
+
+      <button type="submit">
+        Confirmar passagem
+      </button>
+
+    </form>
+
+    <div id="confirmacao">
+
+      <h2>✓ Solicitação realizada!</h2>
+
+      <p>
+        Sua solicitação de passagem foi recebida!
+      </p>
+
+      <p>
+        Para conseguir sua passagem e combinar
+        os detalhes do voo, entre em contato conosco
+        pelo TikTok:
+      </p>
+
+      <p class="tiktok">@qatar56776</p>
+
+      <p>
+        Aguardamos você a bordo! 🇶🇦
+      </p>
+
+      <button class="voltar" onclick="voltarFormulario()">
+        Voltar
+      </button>
+
+    </div>
+
+  </div>
 </main>
 
 <footer>
-QATAR AIRWAYS PTFS<br>
-Portal do Passageiro
+  <p>Qatar Airways PTFS</p>
+  <p>Fly Better ✈️</p>
 </footer>
 
 <script>
-const aeroportos = {
-"Greater Rockford": [
-"Greater Rockford Airport",
-"Mellor",
-"Training Center",
-"Airbase Garry",
-"Boltic Airfield"
-],
-"Perth": [
-"Perth International Airport",
-"Lukla"
-],
-"Orenji": [
-"Tokyo International Airport",
-"Saba Airport",
-"Bird Island Airfield"
-],
-"Cyprus": [
-"Larnaca Airport",
-"Barra Airport",
-"Paphos Airport",
-"Henstridge Airfield",
-"McConnell AFB"
-],
-"Izolirani": [
-"Izolirani Airport",
-"Al Najaf Airfield",
-"RAF Scampton"
-],
-"Grindavik": [
-"Keflavik Intl.",
-"Pingeyri Airport"
-],
-"Sauthemptona": [
-"Sauthemptona Airport"
-],
-"Saint Barthélemy": [
-"Saint Barthélemy Airport"
-],
-"Skopelos": [
-"Skopelos Airfield"
-]
-};
+const formulario = document.getElementById("formPassagem");
+const confirmacao = document.getElementById("confirmacao");
 
-const origem = document.getElementById("origem");
-const destino = document.getElementById("destino");
+formulario.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-Object.entries(aeroportos).forEach(([regiao, lista]) => {
-  lista.forEach(nome => {
-    const texto = nome + " — " + regiao;
-    origem.add(new Option(texto, nome));
-    destino.add(new Option(texto, nome));
+  const origem = document.getElementById("origem").value;
+  const destino = document.getElementById("destino").value;
+
+  if (origem === destino) {
+    alert("Escolha aeroportos diferentes!");
+    return;
+  }
+
+  formulario.style.display = "none";
+  confirmacao.style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 });
 
-const lista = document.getElementById("lista");
-
-Object.entries(aeroportos).forEach(([regiao, aeroportosRegiao]) => {
-  const div = document.createElement("div");
-  div.className = "destino";
-
-  const titulo = document.createElement("strong");
-  titulo.textContent = regiao;
-
-  const quantidade = document.createElement("p");
-  quantidade.textContent = aeroportosRegiao.length + " aeroportos";
-
-  div.append(titulo, quantidade);
-  lista.appendChild(div);
-});
-
-function pesquisarVoos() {
-  const o = origem.value;
-  const d = destino.value;
-  const data = document.getElementById("data").value;
-  const resultado = document.getElementById("resultado");
-
-  if (!o || !d || !data) {
-    resultado.innerHTML = '<div class="resultado">Preencha todos os campos!</div>';
-    return;
-  }
-
-  if (o === d) {
-    resultado.innerHTML = '<div class="resultado">Escolha aeroportos diferentes.</div>';
-    return;
-  }
-
-  const caixa = document.createElement("div");
-  caixa.className = "resultado";
-
-  const titulo = document.createElement("h3");
-  titulo.textContent = "✈️ Consulta realizada!";
-
-  const detalhes = document.createElement("p");
-  detalhes.textContent =
-    "Origem: " + o +
-    " | Destino: " + d +
-    " | Data: " + data +
-    " | Status: Consulta demonstrativa";
-
-  caixa.append(titulo, detalhes);
-  resultado.replaceChildren(caixa);
+function voltarFormulario() {
+  confirmacao.style.display = "none";
+  formulario.style.display = "block";
 }
 </script>
 
 </body>
 </html>
-
