@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qatar Airways PTFS - Passageiros</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f2f4;
+ color:#333;
+}
+header{
+ background:#5c0635;
+ color:white;
+ padding:25px 18px;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#f0dce7}
+nav{
+ background:#400022;
+ padding:14px;
+ display:flex;
+ justify-content:center;
+ gap:22px;
+ flex-wrap:wrap;
+}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.banner{
+ background:linear-gradient(130deg,#5c0635,#a51c61);
+ color:white;
+ text-align:center;
+ padding:55px 15px;
+}
+.banner h2{font-size:30px}
+main{max-width:850px;margin:25px auto;padding:0 14px}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:23px;
+ margin-bottom:20px;
+ box-shadow:0 3px 12px #0001;
+}
+h2{color:#5c0635}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+select,input{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccc;
+ border-radius:7px;
+ background:white;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:20px;
+ background:#5c0635;
+ color:white;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ font-size:16px;
+}
+button:active{background:#a51c61}
+.resultado{
+ background:#f9edf3;
+ padding:16px;
+ border-radius:8px;
+ margin-top:15px;
+ border-left:5px solid #5c0635;
+}
+.destinos{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+ gap:12px;
+}
+.destino{
+ background:#f9edf3;
+ padding:15px;
+ border-radius:8px;
+}
+.destino strong{color:#5c0635}
+footer{
+ background:#400022;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:35px;
+}
+.small{font-size:12px;color:#777}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🇶🇦 QATAR AIRWAYS</h1>
+<p>PTFS • PORTAL DO PASSAGEIRO</p>
+</header>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#voos">Voos</a>
+<a href="#destinos">Destinos</a>
+<a href="#sobre">Informações</a>
+</nav>
+
+<section class="banner" id="inicio">
+<h2>Bem-vindo a bordo!</h2>
+<p>Sua próxima viagem começa aqui.</p>
+</section>
+
+<main>
+
+<section class="card" id="voos">
+<h2>✈️ Consultar voos</h2>
+
+<label>Aeroporto de origem</label>
+<select id="origem">
+<option value="">Escolha a origem</option>
+</select>
+
+<label>Aeroporto de destino</label>
+<select id="destino">
+<option value="">Escolha o destino</option>
+</select>
+
+<label>Data da viagem</label>
+<input type="date" id="data">
+
+<button onclick="pesquisar()">PESQUISAR VOOS</button>
+
+<div id="resultado"></div>
+<p class="small">Horários e resultados demonstrativos. Consulte a programação da companhia no PTFS.</p>
+</section>
+
+<section class="card" id="destinos">
+<h2>🌍 Nossos destinos</h2>
+<div class="destinos" id="listaDestinos"></div>
+</section>
+
+<section class="card" id="sobre">
+<h2>🧳 Informações</h2>
+<p><strong>Companhia:</strong> Qatar Airways PTFS</p>
+<p><strong>Serviço:</strong> Transporte virtual no PTFS</p>
+<p><strong>Portal:</strong> Portal do Passageiro</p>
+</section>
+
+</main>
+
+<footer>
+QATAR AIRWAYS PTFS<br>
+Portal do Passageiro<br>
+<p>Uma companhia virtual criada para o PTFS.</p>
+</footer>
+
+<script>
+const aeroportos = {
+"Greater Rockford":[
+"Greater Rockford Airport",
+"Mellor",
+"Training Center",
+"Airbase Garry",
+"Boltic Airfield"
+],
+"Perth":[
+"Perth International Airport",
+"Lukla"
+],
+"Orenji":[
+"Tokyo International Airport",
+"Saba Airport",
+"Bird Island Airfield"
+],
+"Cyprus":[
+"Larnaca Airport",
+"Barra Airport",
+"Paphos Airport",
+"Henstridge Airfield",
+"McConnell AFB"
+],
+"Izolirani":[
+"Izolirani Airport",
+"Al Najaf Airfield",
+"RAF Scampton"
+],
+"Grindavik":[
+"Keflavik Intl.",
+"Pingeyri Airport"
+],
+"Sauthemptona":[
+"Sauthemptona Airport"
+],
+"Saint Barthélemy":[
+"Saint Barthélemy Airport"
+],
+"Skopelos":[
+"Skopelos Airfield"
+]
+};
+
+const origem=document.getElementById("origem");
+const destino=document.getElementById("destino");
+
+function carregarAeroportos(){
+Object.entries(aeroportos).forEach(([regiao,lista])=>{
+lista.forEach(aeroporto=>{
+const texto=aeroporto+" — "+regiao;
+origem.add(new Option(texto,aeroporto));
+destino.add(new Option(texto,aeroporto));
+});
+});
+}
+
+function pesquisar(){
+const o=origem.value;
+const d=destino.value;
+const data=document.getElementById("data").value;
+const resultado=document.getElementById("resultado");
+
+if(!o||!d||!data){
+resultado.innerHTML="<div class='resultado'>Preencha a origem, o destino e a data da viagem.</div>";
+return;
+}
+
+if(o===d){
+resultado.innerHTML="<div class='resultado'>Escolha aeroportos diferentes para sua viagem.</div>";
+return;
+}
+
+resultado.innerHTML=`
+<div class="resultado">
+<h3>✈️ Consulta realizada!</h3>
+<p><strong>Companhia:</strong> Qatar Airways PTFS</p>
+<p><strong>Origem:</strong> ${o}</p>
+<p><strong>Destino:</strong> ${d}</p>
+<p><strong>Data:</strong> ${data}</p>
+<p><strong>Status:</strong> Consulta demonstrativa</p>
+</div>`;
+}
+
+const lista=document.getElementById("listaDestinos");
+Object.entries(aeroportos).forEach(([regiao,listaAeroportos])=>{
+const item=document.createElement("div");
+item.className="destino";
+const titulo=document.createElement("strong");
+titulo.textContent=regiao;
+const texto=document.createElement("p");
+texto.textContent=listaAeroportos.length+" aeroportos";
+item.append(titulo,texto);
+lista.appendChild(item);
+});
+
+carregarAeroportos();
+</script>
+
+</body>
+</html>
